@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Himanshu Dwivedi | Portfolio</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:"Segoe UI",Arial,sans-serif;
+    background:#050816;
+    color:#fff;
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    width:500px;
+    height:500px;
+    background:#6c5ce7;
+    filter:blur(180px);
+    opacity:.25;
+    top:-150px;
+    left:-150px;
+    z-index:-2;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    width:500px;
+    height:500px;
+    background:#00d4ff;
+    filter:blur(180px);
+    opacity:.15;
+    right:-150px;
+    bottom:-150px;
+    z-index:-2;
+}
+
+/* NAVBAR */
+
+nav{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:1000;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 8%;
+    background:rgba(5,8,22,.75);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.logo{
+    font-size:25px;
+    font-weight:800;
+    letter-spacing:1px;
+}
+
+.logo span{
+    color:#00d4ff;
+}
+
+.nav-links{
+    display:flex;
+    gap:10px;
+    list-style:none;
+}
+
+.nav-links button{
+    border:none;
+    background:transparent;
+    color:#bfc7d5;
+    padding:10px 15px;
+    cursor:pointer;
+    font-size:15px;
+    transition:.3s;
+    border-radius:8px;
+}
+
+.nav-links button:hover,
+.nav-links button.active{
+    color:white;
+    background:rgba(0,212,255,.12);
+}
+
+main{
+    padding-top:90px;
+    min-height:100vh;
+}
+
+.page{
+    display:none;
+    min-height:calc(100vh - 90px);
+    padding:70px 8%;
+    animation:pageIn .6s ease;
+}
+
+.page.active{
+    display:block;
+}
+
+@keyframes pageIn{
+    from{
+        opacity:0;
+        transform:translateY(25px)
+    }
+    to{
+        opacity:1;
+        transform:translateY(0)
+    }
+}
+
+/* HOME */
+
+.home-container{
+    min-height:75vh;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:50px;
+}
+
+.home-text{
+    max-width:700px;
+}
+
+.small-text{
+    color:#00d4ff;
+    font-size:18px;
+    margin-bottom:12px;
+    letter-spacing:2px;
+}
+
+.home-text h1{
+    font-size:clamp(45px,7vw,85px);
+    line-height:1;
+    margin-bottom:20px;
+}
+
+.home-text h1 span{
+    color:transparent;
+    -webkit-text-stroke:1px #00d4ff;
+}
+
+.typing{
+    font-size:25px;
+    color:#c8d0df;
+    min-height:40px;
+}
+
+.description{
+    margin-top:20px;
+    color:#9da7ba;
+    font-size:17px;
+    line-height:1.8;
+    max-width:650px;
+}
+
+.buttons{
+    margin-top:30px;
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:13px 23px;
+    border-radius:8px;
+    text-decoration:none;
+    border:1px solid #00d4ff;
+    color:white;
+    background:rgba(0,212,255,.08);
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:#00d4ff;
+    color:#050816;
+    transform:translateY(-3px);
+    box-shadow:0 0 25px rgba(0,212,255,.35);
+}
+
+.btn.primary{
+    background:#00d4ff;
+    color:#050816;
+    font-weight:700;
+}
+
+.profile{
+    width:280px;
+    height:280px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border:2px solid #00d4ff;
+    box-shadow:
+        0 0 30px rgba(0,212,255,.3),
+        inset 0 0 30px rgba(108,92,231,.2);
+    animation:floating 4s ease-in-out infinite;
+}
+
+.profile-inner{
+    width:235px;
+    height:235px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,#151b35,#0b1025);
+    font-size:70px;
+    font-weight:800;
+    color:#00d4ff;
+    overflow:hidden;
+}
+
+.profile-inner img{
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+@keyframes floating{
+    0%,100%{
+        transform:translateY(0)
+    }
+
+    50%{
+        transform:translateY(-15px)
+    }
+}
+
+/* COMMON */
+
+.section-title{
+    font-size:45px;
+    margin-bottom:15px;
+}
+
+.section-title span{
+    color:#00d4ff;
+}
+
+.section-subtitle{
+    color:#8f99ac;
+    margin-bottom:40px;
+}
+
+/* ABOUT */
+
+.about-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:25px;
+}
+
+.glass-card{
+    background:rgba(255,255,255,.045);
+    border:1px solid rgba(255,255,255,.09);
+    border-radius:18px;
+    padding:30px;
+    backdrop-filter:blur(12px);
+    transition:.3s;
+}
+
+.glass-card:hover{
+    transform:translateY(-7px);
+    border-color:rgba(0,212,255,.45);
+    box-shadow:0 15px 40px rgba(0,0,0,.25);
+}
+
+.glass-card h3{
+    margin-bottom:12px;
+    color:#00d4ff;
+}
+
+.glass-card p{
+    color:#aeb7c7;
+    line-height:1.7;
+}
+
+.education{
+    margin-top:30px;
+}
+
+.education-item{
+    margin-bottom:25px;
+    padding-left:20px;
+    border-left:2px solid #00d4ff;
+}
+
+.education-item h3{
+    color:white;
+    margin-bottom:5px;
+}
+
+.education-item p{
+    color:#969fb1;
+}
+
+/* SKILLS */
+
+.skills-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:22px;
+}
+
+.skill{
+    padding:22px;
+    background:rgba(255,255,255,.04);
+    border-radius:14px;
+    border:1px solid rgba(255,255,255,.08);
+}
+
+.skill-header{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:10px;
+}
+
+.skill-header span:last-child{
+    color:#00d4ff;
+}
+
+.progress{
+    height:7px;
+    background:#151b2d;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.progress-bar{
+    height:100%;
+    width:0;
+    background:linear-gradient(90deg,#00d4ff,#6c5ce7);
+    border-radius:10px;
+    transition:width 1.5s ease;
+}
+
+.skill-tags{
+    margin-top:40px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+}
+
+.tag{
+    padding:10px 17px;
+    border:1px solid rgba(0,212,255,.3);
+    border-radius:30px;
+    background:rgba(0,212,255,.06);
+    color:#cbd4e3;
+}
+
+/* PROJECTS */
+
+.projects-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:25px;
+}
+
+.project-card{
+    position:relative;
+    overflow:hidden;
+    padding:30px;
+    background:rgba(255,255,255,.045);
+    border:1px solid rgba(255,255,255,.09);
+    border-radius:18px;
+    transition:.4s;
+}
+
+.project-card:hover{
+    transform:translateY(-10px);
+    border-color:#00d4ff;
+    box-shadow:0 20px 45px rgba(0,212,255,.12);
+}
+
+.project-number{
+    color:#00d4ff;
+    font-size:14px;
+    margin-bottom:15px;
+}
+
+.project-card h3{
+    font-size:25px;
+    margin-bottom:12px;
+}
+
+.project-card p{
+    color:#9da7ba;
+    line-height:1.7;
+}
+
+.project-tech{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:20px;
+}
+
+.project-tech span{
+    font-size:13px;
+    padding:7px 11px;
+    border-radius:6px;
+    background:#10172b;
+    color:#00d4ff;
+}
+
+/* RESUME */
+
+.resume-tab{
+    min-height:calc(100vh - 90px);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:50px 8%;
+    background:#050816;
+}
+
+.resume-download-box{
+    text-align:center;
+    max-width:650px;
+    padding:60px 50px;
+    background:rgba(255,255,255,.045);
+    border:1px solid rgba(255,255,255,.09);
+    border-radius:20px;
+    backdrop-filter:blur(12px);
+    box-shadow:0 20px 50px rgba(0,0,0,.25);
+}
+
+.resume-download-box h2{
+    font-size:45px;
+    margin-bottom:15px;
+}
+
+.resume-download-box h2 span{
+    color:#00d4ff;
+}
+
+.resume-download-box p{
+    color:#9da7ba;
+    line-height:1.8;
+    margin-bottom:30px;
+}
+
+/* CONTACT */
+
+.contact-container{
+    max-width:850px;
+    margin:auto;
+    text-align:center;
+}
+
+.contact-container h2{
+    font-size:45px;
+    margin-bottom:15px;
+}
+
+.contact-container p{
+    color:#9da7ba;
+    line-height:1.8;
+    margin-bottom:30px;
+}
+
+.contact-info{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.contact-card{
+    padding:20px 30px;
+    border:1px solid rgba(255,255,255,.09);
+    border-radius:12px;
+    background:rgba(255,255,255,.04);
+}
+
+.contact-card span{
+    color:#00d4ff;
+}
+
+.contact-card a{
+    color:white;
+    text-decoration:none;
+}
+
+.contact-card a:hover{
+    color:#00d4ff;
+}
+
+footer{
+    text-align:center;
+    padding:25px;
+    border-top:1px solid rgba(255,255,255,.07);
+    color:#697386;
+}
+
+/* MOBILE */
+
+@media(max-width:850px){
+
+    nav{
+        padding:15px 5%;
+    }
+
+    .nav-links{
+        gap:2px;
+        overflow-x:auto;
+    }
+
+    .nav-links button{
+        padding:8px;
+        font-size:12px;
+    }
+
+    .page{
+        padding:50px 5%;
+    }
+
+    .home-container{
+        flex-direction:column-reverse;
+        text-align:center;
+        justify-content:center;
+    }
+
+    .buttons{
+        justify-content:center;
+    }
+
+    .profile{
+        width:220px;
+        height:220px;
+    }
+
+    .profile-inner{
+        width:180px;
+        height:180px;
+        font-size:55px;
+    }
+
+    .about-grid,
+    .skills-grid,
+    .projects-grid{
+        grid-template-columns:1fr;
+    }
+
+    .section-title{
+        font-size:35px;
+    }
+
+    .resume-tab{
+        padding:30px 5%;
+    }
+
+    .resume-download-box{
+        padding:45px 25px;
+    }
+
+    .resume-download-box h2{
+        font-size:35px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+    <div class="logo">
+        H<span>D</span>
+    </div>
+
+    <ul class="nav-links">
+
+        <li>
+            <button class="tab active" data-page="home">
+                Home
+            </button>
+        </li>
+
+        <li>
+            <button class="tab" data-page="about">
+                About
+            </button>
+        </li>
+
+        <li>
+            <button class="tab" data-page="skills">
+                Skills
+            </button>
+        </li>
+
+        <li>
+            <button class="tab" data-page="projects">
+                Projects
+            </button>
+        </li>
+
+        <li>
+            <button class="tab" data-page="resume">
+                Resume
+            </button>
+        </li>
+
+        <li>
+            <button class="tab" data-page="contact">
+                Contact
+            </button>
+        </li>
+
+    </ul>
+
+</nav>
+
+
+<main>
+
+<!-- HOME -->
+
+<section id="home" class="page active">
+
+    <div class="home-container">
+
+        <div class="home-text">
+
+            <div class="small-text">
+                HELLO, I'M
+            </div>
+
+            <h1>
+                Himanshu <span>Dwivedi</span>
+            </h1>
+
+            <div class="typing">
+                <span id="typingText"></span>
+            </div>
+
+            <p class="description">
+                MCA (Data Science) student at Chandigarh University
+                with a BCA background from Kanpur Institute of Technology.
+                I enjoy building practical applications using Python,
+                Django and data-oriented technologies.
+            </p>
+
+            <div class="buttons">
+
+                <button
+                    class="btn primary"
+                    onclick="openTab('projects')"
+                >
+                    View My Projects
+                </button>
+
+                <button
+                    class="btn"
+                    onclick="openTab('resume')"
+                >
+                    View Resume
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="profile">
+
+            <div class="profile-inner">
+
+                <img
+                    src="photo-50kb.jpg"
+                    alt="Profile Picture"
+                >
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section id="about" class="page">
+
+    <h2 class="section-title">
+        About <span>Me</span>
+    </h2>
+
+    <p class="section-subtitle">
+        Education, background and professional interests
+    </p>
+
+
+    <div class="about-grid">
+
+        <div class="glass-card">
+
+            <h3>
+                🎓 MCA (Data Science)
+            </h3>
+
+            <p>
+                Currently pursuing MCA in Data Science from
+                Chandigarh University, Uttar Pradesh.
+            </p>
+
+        </div>
+
+
+        <div class="glass-card">
+
+            <h3>
+                🔍 Research & Development
+            </h3>
+
+            <p>
+                Interested in research and development in the field of
+                data science, machine learning and artificial intelligence.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="education">
+
+        <h2 class="section-title">
+            Education
+        </h2>
+
+
+        <div class="education-item">
+
+            <h3>
+                MCA (Data Science)
+            </h3>
+
+            <p>
+                Chandigarh University, Uttar Pradesh
+            </p>
+
+        </div>
+
+
+        <div class="education-item">
+
+            <h3>
+                B.C.A. (Computer Applications)
+            </h3>
+
+            <p>
+                Kanpur Institute of Technology, Kanpur
+            </p>
+
+            <p style="color:#00d4ff;margin-top:5px;">
+                CGPA: 8.21
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SKILLS -->
+
+<section id="skills" class="page">
+
+    <h2 class="section-title">
+        My <span>Skills</span>
+    </h2>
+
+    <p class="section-subtitle">
+        Technologies and tools I work with
+    </p>
+
+
+    <div class="skills-grid">
+
+        <div class="skill">
+
+            <div class="skill-header">
+                <span>Python</span>
+                <span>90%</span>
+            </div>
+
+            <div class="progress">
+                <div
+                    class="progress-bar"
+                    data-width="90%"
+                ></div>
+            </div>
+
+        </div>
+
+
+        <div class="skill">
+
+            <div class="skill-header">
+                <span>Django</span>
+                <span>88%</span>
+            </div>
+
+            <div class="progress">
+                <div
+                    class="progress-bar"
+                    data-width="88%"
+                ></div>
+            </div>
+
+        </div>
+
+
+        <div class="skill">
+
+            <div class="skill-header">
+                <span>Advanced Excel</span>
+                <span>85%</span>
+            </div>
+
+            <div class="progress">
+                <div
+                    class="progress-bar"
+                    data-width="85%"
+                ></div>
+            </div>
+
+        </div>
+
+
+        <div class="skill">
+
+            <div class="skill-header">
+                <span>SQL</span>
+                <span>80%</span>
+            </div>
+
+            <div class="progress">
+                <div
+                    class="progress-bar"
+                    data-width="80%"
+                ></div>
+            </div>
+
+        </div>
+
+
+        <div class="skill">
+
+            <div class="skill-header">
+                <span>Power BI</span>
+                <span>75%</span>
+            </div>
+
+            <div class="progress">
+                <div
+                    class="progress-bar"
+                    data-width="75%"
+                ></div>
+            </div>
+
+        </div>
+
+
+        <div class="skill">
+
+            <div class="skill-header">
+                <span>DSA</span>
+                <span>70%</span>
+            </div>
+
+            <div class="progress">
+                <div
+                    class="progress-bar"
+                    data-width="70%"
+                ></div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="skill-tags">
+
+        <div class="tag">Python</div>
+        <div class="tag">Django</div>
+        <div class="tag">VLOOKUP</div>
+        <div class="tag">HLOOKUP</div>
+        <div class="tag">XLOOKUP</div>
+        <div class="tag">PivotTable</div>
+        <div class="tag">Advanced Excel</div>
+        <div class="tag">SQL</div>
+        <div class="tag">Power BI</div>
+        <div class="tag">DSA</div>
+
+    </div>
+
+</section>
+
+
+<!-- PROJECTS -->
+
+<section id="projects" class="page">
+
+    <h2 class="section-title">
+        My <span>Projects</span>
+    </h2>
+
+    <p class="section-subtitle">
+        Some of the applications and systems I have worked on
+    </p>
+
+
+    <div class="projects-grid">
+
+
+        <div class="project-card">
+
+            <div class="project-number">
+                PROJECT 01
+            </div>
+
+            <h3>
+                E-Commerce Sales & Business Analytics
+            </h3>
+
+            <p>
+                End-to-end E-Commerce Sales Analytics project using
+                Excel, MySQL, SQL, Power BI and DAX.
+            </p>
+
+            <div class="project-tech">
+                <span>Excel</span>
+                <span>MySQL</span>
+                <span>Power BI</span>
+                <span>DAX</span>
+            </div>
+
+        </div>
+
+
+        <div class="project-card">
+
+            <div class="project-number">
+                PROJECT 02
+            </div>
+
+            <h3>
+                Smart ML Data Pipeline
+            </h3>
+
+            <p>
+                An end-to-end machine learning data pipeline that
+                performs data cleaning, preprocessing, feature scaling,
+                encoding and model selection.
+            </p>
+
+            <div class="project-tech">
+                <span>Pandas</span>
+                <span>Python</span>
+                <span>NumPy</span>
+                <span>Scikit-learn</span>
+                <span>Streamlit</span>
+            </div>
+
+        </div>
+
+
+        <div class="project-card">
+
+            <div class="project-number">
+                PROJECT 03
+            </div>
+
+            <h3>
+                Customer Churn Detection
+            </h3>
+
+            <p>
+                Customer Churn Detection using Machine Learning.
+                An end-to-end data analytics and machine learning
+                project that analyzes customer behavior, identifies
+                key churn factors and predicts customers at risk of
+                leaving.
+            </p>
+
+            <div class="project-tech">
+                <span>Python</span>
+                <span>Pandas</span>
+                <span>SQL</span>
+                <span>Scikit-learn</span>
+                <span>Machine Learning</span>
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- RESUME -->
+
+<section id="resume" class="page resume-tab">
+
+    <div class="resume-download-box">
+
+        <h2>
+            My <span>Resume</span># himanshu Resume
+        </h2>
+
+        <p>
+            Download my latest resume to view my education,
+            technical skills, projects and professional profile.
+        </p>
+
+        <a
+            href="C:\Users\ASUS\OneDrive\Desktop\Portfolio\Portfolio\templates\Himanshu_Resume.pdf"
+            download="Himanshu_Dwivedi_Resume.pdf"
+            class="btn primary"
+        >
+            📄 Download Resume
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section id="contact" class="page">
+
+    <div class="contact-container">
+
+        <h2>
+            Let's
+            <span style="color:#00d4ff;">
+                Connect
+            </span>
+        </h2>
+
+        <p>
+            Interested in Python development, Django applications,
+            Data Science and analytics. Feel free to connect with me.
+        </p>
+
+
+        <div class="contact-info">
+
+            <div class="contact-card">
+
+                📧
+
+                <span>
+                    Email
+                </span>
+
+                <br>
+
+                <a href="mailto:himanshudwivedi9071@gmail.com">
+                    himanshudwivedi9071@gmail.com
+                </a>
+
+            </div>
+
+
+            <div class="contact-card">
+
+                📍
+
+                <span>
+                    Location
+                </span>
+
+                <br>
+
+                Kanpur, India
+
+            </div>
+
+        </div>
+
+
+        <div
+            class="buttons"
+            style="justify-content:center;"
+        >
+
+            <a
+                class="btn primary"
+                href="mailto:himanshudwivedi9071@gmail.com"
+            >
+                Send Me an Email
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<footer>
+
+    © 2026 Himanshu Dwivedi |
+    Python & Django Developer
+
+</footer>
+
+
+<script>
+
+/* TAB SYSTEM */
+
+const tabs = document.querySelectorAll(".tab");
+const pages = document.querySelectorAll(".page");
+
+
+function openTab(pageId){
+
+    pages.forEach(page => {
+        page.classList.remove("active");
+    });
+
+
+    tabs.forEach(tab => {
+        tab.classList.remove("active");
+    });
+
+
+    document
+        .getElementById(pageId)
+        .classList.add("active");
+
+
+    const selectedTab =
+        document.querySelector(
+            `.tab[data-page="${pageId}"]`
+        );
+
+
+    if(selectedTab){
+        selectedTab.classList.add("active");
+    }
+
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+
+    if(pageId === "skills"){
+        animateSkills();
+    }
+
+}
+
+
+/* NAVIGATION BUTTONS */
+
+tabs.forEach(tab => {
+
+    tab.addEventListener("click", () => {
+
+        openTab(tab.dataset.page);
+
+    });
+
+});
+
+
+/* TYPING EFFECT */
+
+const typingText =
+    document.getElementById("typingText");
+
+
+const words = [
+
+    "Python Developer",
+    "Django Developer",
+    "MCA Data Science Student",
+    "Data Analytics Enthusiast"
+
+];
+
+
+let wordIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+
+function typeEffect(){
+
+    const word = words[wordIndex];
+
+
+    if(!deleting){
+
+        typingText.textContent =
+            word.substring(0,charIndex + 1);
+
+        charIndex++;
+
+
+        if(charIndex === word.length){
+
+            deleting = true;
+
+            setTimeout(
+                typeEffect,
+                1500
+            );
+
+            return;
+        }
+
+    }
+
+    else{
+
+        typingText.textContent =
+            word.substring(0,charIndex - 1);
+
+        charIndex--;
+
+
+        if(charIndex === 0){
+
+            deleting = false;
+
+            wordIndex++;
+
+
+            if(wordIndex >= words.length){
+                wordIndex = 0;
+            }
+
+        }
+
+    }
+
+
+    setTimeout(
+        typeEffect,
+        deleting ? 50 : 90
+    );
+
+}
+
+
+typeEffect();
+
+
+/* SKILL ANIMATION */
+
+function animateSkills(){
+
+    const bars =
+        document.querySelectorAll(".progress-bar");
+
+
+    bars.forEach(bar => {
+
+        const width =
+            bar.getAttribute("data-width");
+
+
+        bar.style.width = "0";
+
+
+        setTimeout(() => {
+
+            bar.style.width = width;
+
+        },100);
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
